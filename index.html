@@ -31,8 +31,6 @@ input,select{height:44px;width:100%;border:1px solid var(--line);border-radius:1
 .cd{width:min(420px,100%);border-radius:28px;overflow:hidden;background:var(--bg)}
 .lg{background:#fff;padding:26px 24px 22px}.lg svg{display:block;width:176px;height:auto;margin:auto}
 .cx{padding:22px 26px 28px;background:var(--bg)}
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:26px;padding:4px;margin-bottom:20px}
-.ab button{border:0;background:transparent;border-radius:22px}.ab [aria-pressed=true]{background:var(--sol);color:#0c2b3d}
 #fl label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}#fl input{font-weight:400;font-size:16px;margin-top:4px}
 #fl .vs{display:flex;align-items:center;gap:8px;font-weight:400;min-height:32px;cursor:pointer}#fl .vs input{width:20px;height:20px;margin:0;accent-color:var(--act)}
 #fl .pri{width:100%;min-height:48px;margin-top:4px}
@@ -42,11 +40,9 @@ input,select{height:44px;width:100%;border:1px solid var(--line);border-radius:1
 </style>
 <section id="login" aria-label="Acesso"><div class="cd"><div class="lg"><svg viewBox="12 18 272 234" role="img" aria-label="DIM Alimentos"><use href="#lg"/></svg></div>
 <div class="cx"><h2 style="text-align:center;margin-bottom:18px">Controle de almoxarifado</h2>
-<div id="lf"><div class="ab" role="group" aria-label="Acesso"><button type="button" id="ae" aria-pressed="true">Entrar</button><button type="button" id="ac" aria-pressed="false">Criar conta</button></div></div>
 <p id="lm" role="alert"></p>
-<form id="fl" novalidate><label for="le1"><span id="ln">Usuário ou e-mail</span><input id="le1" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<form id="fl" novalidate><label for="le1">Usuário<input id="le1" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
 <label for="ls1">Senha<input id="ls1" name="password" type="password" autocomplete="current-password"></label>
-<label for="ls2" id="l2" hidden>Repita a senha<input id="ls2" type="password" autocomplete="new-password"></label>
 <label class="vs" for="vs"><input id="vs" type="checkbox">Mostrar senha</label>
 <button class="pri" id="le2">Entrar</button></form></div></div></section>
 <style>
@@ -59,6 +55,8 @@ nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;bo
 nav a:hover{background:#ffffff26}nav a[aria-current]{background:var(--sol);color:#0c2b3d}
 nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 aside :focus-visible{outline-color:#fff}#menu{display:none}
+.oficina nav,.oficina .acts{display:none!important}#fo{max-width:640px}#fo .pri{width:100%;min-height:52px;font-size:17px;margin-top:16px}#ok{max-width:640px;padding:14px 16px;border-radius:12px;background:var(--soft);font-weight:600;color:var(--gt)}#ok:empty{display:none}
+.oficina #app{margin-top:24px}
 #app{display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:0 12px 22px;padding:8px 14px;background:transparent;border-color:#fff;color:#fff;text-align:left;line-height:1.2}#app svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 @media(max-width:900px){body{grid-template-columns:164px minmax(0,1fr)}.logo{padding:14px 14px 18px}nav{padding:16px 8px}nav a{padding:0 11px;gap:9px;font-size:16px}}
 @media(max-width:600px){body{display:block}aside{position:fixed;inset:0 auto 0 0;width:min(264px,80vw);z-index:8;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}.aberto aside{transform:none;visibility:visible}.mini{display:block;flex:none;margin-block:14px;width:84px;background:#fff;border-radius:18px;padding:6px}.mini svg{display:block;width:100%}.top{column-gap:12px!important}.aberto #veu{display:block;position:fixed;inset:0;z-index:7;background:#04121bb0}
@@ -126,6 +124,14 @@ dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:m
 <section id="v-entradas" hidden><div class="bar"><input id="qe" type="search" placeholder="Buscar item, fornecedor ou nota" aria-label="Buscar entrada"><select id="me" aria-label="Mês"></select></div><p class="sm" id="te"></p><table class="stack"><thead><tr><th>Data<th>Item<th class="n">Quantidade<th class="n">Preço unit.<th class="n">Total<th>Fornecedor<th>Nota fiscal<th>Recebido por<th></tr></thead><tbody id="le"></tbody></table></section>
 <section id="v-consumo" hidden><div class="bar"><select id="mc" aria-label="Mês" style="flex:0 1 240px"></select></div><div class="co" style="margin-bottom:32px;row-gap:16px"><p style="margin:0"><span class="num big" id="ct"></span><br><span class="sm" id="cs"></span></p><p style="margin:0"><span class="num big" id="ve"></span><br><span class="sm">valor total em estoque hoje, em todos os setores</span></p></div><div class="co" id="cg"></div></section>
 <section id="v-setores" hidden><div class="bar"><button class="pri" data-new="setor">Novo setor</button></div><table><thead><tr><th>Setor<th class="n">Itens<th></tr></thead><tbody id="ls"></tbody></table></section>
+<section id="v-oficina" hidden><form id="fo" novalidate><div class="f">
+<label class="full" for="oi">Item<select id="oi"><option value="">Escolha…</option></select></label>
+<label for="oq">Quantidade<input id="oq" inputmode="decimal" autocomplete="off"></label>
+<label for="od">Data de retirada<input id="od" type="date"></label>
+<label for="op">Retirado por<input id="op" autocomplete="off" maxlength="120"></label>
+<label for="os">Solicitado por <span class="sm">(opcional)</span><input id="os" autocomplete="off" maxlength="120"></label></div>
+<div class="prev" id="ov" aria-live="polite"></div><p class="err" id="oe" role="alert"></p>
+<button class="pri" id="ob">Registrar retirada</button></form><p id="ok" role="status"></p></section>
 </main></div>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -189,7 +195,8 @@ function tudo(){
  $('ls').innerHTML=setores().map(s=>`<tr><td><b>${esc(s.nome)}</b></td><td class="n">${D.itens.filter(i=>i.setor===s.nome).length}</td><td>${bt('setor',s)}</td></tr>`).join('');
  $('msg').hidden=true;$('bRet').disabled=$('bEnt').disabled=!D.itens.length;ir();
  if(k&&!f.isConnected)[...document.querySelectorAll('main button')].find(b=>JSON.stringify(b.dataset)===k)?.focus();}
-function ir(){const h=location.hash.slice(1),a=h==='estoque'?'produtos':['produtos','retiradas','entradas','consumo','setores'].includes(h)?h:'inicio';
+function ir(){if(papel==='oficina'){$('tit').textContent='Registrar retirada';if($('msg').hidden)document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-oficina');return}
+ const h=location.hash.slice(1),a=h==='estoque'?'produtos':['produtos','retiradas','entradas','consumo','setores'].includes(h)?h:'inicio';
  $('tit').textContent=a==='inicio'?'Controle de almoxarifado':a[0].toUpperCase()+a.slice(1);
  $('bRet').hidden=!['inicio','produtos','retiradas'].includes(a);$('bEnt').hidden=!['inicio','produtos','entradas'].includes(a);
  document.querySelectorAll('nav a').forEach(x=>x.hash==='#'+a?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
@@ -230,7 +237,7 @@ retiradas:{item:'item_id',qtd:'quantidade',por:'retirado_por',data:'data_retirad
 const NUM=['inicial','precoInicial','min','rep','qtd','preco'];
 const deLinha=(t,l)=>{const o={id:l.id,criado:Date.parse(l.criado_em)||0};for(const[k,c]of Object.entries(MAPA[t]))o[k]=NUM.includes(k)&&l[c]!=null?Number(l[c]):l[c];return o};
 const paraLinha=(t,d)=>{const l={};for(const[k,c]of Object.entries(MAPA[t]))l[c]=d[k]??null;if(d.id)l.id=d.id;if(d.criado)l.criado_em=new Date(d.criado).toISOString();return l};
-let sb=null,usuario=null,canal=null,vez=0,aoVivo=null,carregando=false,denovo=false,fila=[],pend=0,ts,tr;
+let sb=null,usuario=null,papel='',ofi=[],canal=null,vez=0,aoVivo=null,carregando=false,denovo=false,fila=[],pend=0,ts,tr;
 function estado(m,e='ok'){clearTimeout(ts);$('st').textContent=m;$('st').dataset.e=e}
 const repouso=()=>pend?estado('Sincronizando…','espera'):aoVivo?estado('Sincronizado'):aoVivo===null?estado('Conectando…','espera'):estado('Sem conexão em tempo real. Tentando de novo…','erro');
 const desenhar=()=>{clearTimeout(tr);tr=setTimeout(tudo,30)};
@@ -240,7 +247,7 @@ function aplicar(t,linha,apagado){
  D[t]=D[t].filter(x=>x.id!==linha.id);if(!apagado)D[t].push(deLinha(t,linha));desenhar()}
 async function lerTabela(t){const l=[];for(let i=0;;i+=1000){const{data,error}=await sb.from(t).select('*').order('id').range(i,i+999);if(error)throw error;l.push(...data);if(data.length<1000)return l}}
 async function carregar(){
- if(!usuario)return;const v=vez;
+ if(!usuario||!papel)return;if(papel==='oficina')return carregarOficina();const v=vez;
  if(carregando){denovo=true;return}
  carregando=true;
  try{const ts=Object.keys(D),l=await Promise.all(ts.map(lerTabela));if(v!==vez)return;ts.forEach((t,i)=>{D[t]=l[i].map(x=>deLinha(t,x));ok[t]=1});carregando=false;
@@ -305,22 +312,18 @@ $('xls').onclick=async()=>{try{await lib();XLSX.writeFile(planilha(),'Controle d
 function iniciar(){
  const c=window.SUPABASE_CONFIG||{},k=String(c.key||'').trim();let url='';
  try{url=new URL(String(c.url||'').trim()).origin}catch{}
- const erro=m=>{tela('fora');$('lf').hidden=$('fl').hidden=true;recado(m,1)};
+ const erro=m=>{tela('fora');$('fl').hidden=true;recado(m,1)};
  if(!window.supabase)return erro('Não foi possível carregar o Supabase. Verifique a internet e recarregue a página.');
  if(!url||!k||k.startsWith('COLE_AQUI'))return erro('Falta configurar: cole a URL e a chave pública do Supabase no arquivo config.js.');
  let papel='';try{papel=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch{}
  if(k.startsWith('sb_secret_')||papel==='service_role')return erro('O config.js está com a chave secreta. Troque pela chave pública (publishable ou anon) e gere uma nova chave secreta no Supabase, porque esta ficou exposta.');
  sb=window.supabase.createClient(url,k,{auth:{persistSession:true,autoRefreshToken:true}});
- // link de confirmação vencido ou já usado volta com o erro no endereço
- const h=new URLSearchParams(location.hash.slice(1)),ruim=h.get('error_code')||h.get('error');
  sb.auth.onAuthStateChange((ev,s)=>setTimeout(()=>sessao(s),0));
- sb.auth.getSession().then(({data})=>{sessao(data.session);
-  if(ruim&&!data.session){history.replaceState(null,'',location.pathname);recado(ruim==='otp_expired'?'O link de confirmação venceu ou já foi usado. Tente entrar; se não der, crie a conta de novo.':'Não foi possível confirmar o e-mail. Tente de novo.',1)}
- }).catch(()=>sessao(null));
+ sb.auth.getSession().then(({data})=>sessao(data.session)).catch(()=>sessao(null));
  // depois de suspender o computador ou perder a rede, busca o que mudou
  addEventListener('online',carregar);addEventListener('offline',()=>estado('Sem internet','erro'));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
- setInterval(()=>{if(!aoVivo&&!document.hidden)carregar()},30000)}
+ setInterval(()=>{if((!aoVivo||papel==='oficina')&&!document.hidden)carregar()},20000)}
 // ---------- login ----------
 const tela=c=>{document.body.classList.remove('espera','fora','aberto');if(c)document.body.classList.add(c)};
 const recado=(m,e)=>{$('lm').textContent=m;$('lm').className=e?'err':''};
@@ -330,46 +333,69 @@ function sessao(s){
  if(!u&&!usuario&&document.body.classList.contains('fora'))return;
  if(usuario)desligar();
  if(!u){tela('fora');return}
- usuario=u;$('em').textContent=nome(u.email);$('fl').reset();senhas();recado('');tela('');ir();carregar();
+ usuario=u;$('em').textContent=nome(u.email);$('fl').reset();senhas();recado('');tela('espera');entrar(vez)}
+// pergunta ao banco o que este usuário pode fazer; as mesmas regras valem lá (RLS)
+async function entrar(v){
+ let p=null,e=null;try{({data:p,error:e}=await sb.rpc('meu_papel'))}catch(x){e=x}
+ if(v!==vez||!usuario)return;
+ if(e||!p){tela('fora');$('fl').hidden=true;recado(e?.code==='PGRST202'?'Falta atualizar o banco: execute o arquivo supabase-perfis.sql.':'Não foi possível conectar. Tentando de novo…',1);setTimeout(()=>entrar(v),5000);return}
+ $('fl').hidden=false;recado('');papel=p==='gestao'?'gestao':'oficina';tela('');document.body.classList.toggle('oficina',papel==='oficina');ir();carregar();
+ if(papel==='oficina'){$('od').value=hoje();previaO();return}
  // tempo real: recebe inserções, edições e exclusões de todos os usuários logados
- const v=vez;canal=sb.channel('almoxarifado');
+ canal=sb.channel('almoxarifado');
  for(const t of Object.keys(D))canal.on('postgres_changes',{event:'*',schema:'public',table:t},p=>{if(v===vez)p.eventType==='DELETE'?aplicar(t,p.old,true):aplicar(t,p.new)});
  canal.subscribe(x=>{if(v!==vez)return;aoVivo=x==='SUBSCRIBED';if(aoVivo)carregar();else repouso()})}
+// ---------- oficina: só saldo e registro de retirada ----------
+async function carregarOficina(){
+ const v=vez;let l=null,e=null;try{({data:l,error:e}=await sb.rpc('itens_para_retirada'))}catch(x){e=x}
+ if(v!==vez)return;
+ if(e){aoVivo=false;estado(motivo(e),'erro');if(!$('msg').hidden)aviso(motivo(e));return}
+ const novo=l.map(x=>({...x,saldo:Number(x.saldo)}));
+ if(JSON.stringify(novo)!==JSON.stringify(ofi)){ofi=novo;opts($('oi'),[['','Escolha…'],...ofi.map(i=>[i.id,`${i.nome} (${nf(i.saldo)} ${i.unidade})`])]);previaO()}
+ aoVivo=true;$('msg').hidden=true;ir();if(!pend)repouso()}
+const itemO=()=>ofi.find(i=>i.id===$('oi').value);
+function previaO(){const i=itemO(),q=num($('oq').value);
+ $('ov').textContent=!i?'Escolha o item e a quantidade.':!(q>0)?`Saldo atual: ${nf(i.saldo)} ${i.unidade}`:q>i.saldo?`Só há ${nf(i.saldo)} ${i.unidade} em estoque.`:`Saldo passa de ${nf(i.saldo)} para ${nf(Math.round((i.saldo-q)*1000)/1000)} ${i.unidade}.`}
+$('fo').oninput=()=>{$('oe').textContent=$('ok').textContent='';previaO()};
+$('fo').onsubmit=async ev=>{
+ ev.preventDefault();const i=itemO(),q=num($('oq').value),por=$('op').value.trim(),E=(m,k)=>{$('oe').textContent=m;$(k).focus()};
+ $('ok').textContent='';
+ if(!i)return E('Escolha o item.','oi');
+ if(!(q>0))return E('Informe uma quantidade maior que zero.','oq');
+ if(q>i.saldo)return E(`Quantidade maior que o saldo. Disponível: ${nf(i.saldo)} (${i.unidade}).`,'oq');
+ if(!$('od').value)return E('Informe a data.','od');
+ if(!por)return E('Informe quem está retirando.','op');
+ const b=$('ob');b.disabled=true;b.textContent='Registrando…';const v=vez;
+ const x=await enviar(()=>sb.rpc('registrar_retirada',{p_item:i.id,p_quantidade:q,p_data:$('od').value,p_por:por,p_solicitante:$('os').value.trim()}));
+ b.disabled=false;b.textContent='Registrar retirada';if(v!==vez)return;
+ if(x.erro){$('oe').textContent=falha(x.erro);carregarOficina();return}
+ $('fo').reset();$('od').value=hoje();$('ok').textContent=`Retirada registrada: ${i.nome}, ${nf(q)} (${i.unidade}), por ${por}.`;
+ await carregarOficina();previaO()};
 // ao sair, tira os dados da memória e da tela
 function desligar(){
- vez++;usuario=null;if(canal)sb.removeChannel(canal);canal=null;aoVivo=null;carregando=denovo=false;fila=[];clearTimeout(tr);clearTimeout(ts);
+ vez++;usuario=null;papel='';ofi=[];$('fl').hidden=false;document.body.classList.remove('oficina');$('fo').reset();$('oi').innerHTML='<option value="">Escolha…</option>';$('ov').textContent=$('oe').textContent=$('ok').textContent='';if(canal)sb.removeChannel(canal);canal=null;aoVivo=null;carregando=denovo=false;fila=[];clearTimeout(tr);clearTimeout(ts);
  for(const t of Object.keys(D)){D[t]=[];delete ok[t]}rows=[];
  if($('dlg').open)$('dlg').close();for(const i of['dlg','irep','imov','lista','lr','le','cg','ls','tr','te','ct','ve','cs','n1','n2','n3','em'])$(i).textContent='';
  for(const i of['fs','mr','me','mc'])$(i).innerHTML='';for(const i of['q','qr','qe','fm'])$(i).value='';
  $('toast').hidden=true;$('toast').textContent='';document.querySelectorAll('main>section').forEach(x=>x.hidden=true);aviso('Carregando o estoque…');estado('Conectando…','espera')}
 // logins curtos da equipe: "oficina" vira oficina@dim.local no Supabase
 const SUFIXO='@dim.local',nome=e=>String(e||'').endsWith(SUFIXO)?e.slice(0,-SUFIXO.length):e;
-let criar=false;
-const senhas=()=>{for(const i of['ls1','ls2'])$(i).type=$('vs').checked?'text':'password'};
-function modo(c){criar=c;$('ae').setAttribute('aria-pressed',!c);$('ac').setAttribute('aria-pressed',c);$('l2').hidden=!c;$('ln').textContent=c?'E-mail':'Usuário ou e-mail';$('le2').textContent=c?'Criar conta':'Entrar';$('ls1').autocomplete=c?'new-password':'current-password';recado('')}
-$('ae').onclick=()=>modo(false);$('ac').onclick=()=>modo(true);$('vs').onchange=senhas;
-const ERROS={invalid_credentials:'Usuário ou senha incorretos.',email_not_confirmed:'Confirme seu e-mail antes de entrar: abra o link que enviamos para você.',
-user_already_exists:'Este e-mail já tem conta. Use a opção Entrar.',email_exists:'Este e-mail já tem conta. Use a opção Entrar.',
-weak_password:'Senha fraca. Use pelo menos 8 caracteres, com letras e números.',email_address_invalid:'E-mail inválido. Confira o endereço.',validation_failed:'Confira o e-mail e a senha.',
-signup_disabled:'O cadastro está fechado. Peça acesso ao responsável pelo almoxarifado.',email_provider_disabled:'O acesso por e-mail está desativado no Supabase.',
-email_address_not_authorized:'O Supabase não pode enviar a confirmação para este e-mail. Avise o responsável pelo sistema.',
-over_email_send_rate_limit:'Muitos e-mails enviados. Espere um pouco e tente de novo.',over_request_rate_limit:'Muitas tentativas. Espere alguns minutos e tente de novo.',user_banned:'Esta conta está bloqueada.'};
+const senhas=()=>{$('ls1').type=$('vs').checked?'text':'password'};
+$('vs').onchange=senhas;
+const ERROS={invalid_credentials:'Usuário ou senha incorretos.',email_not_confirmed:'Este usuário ainda não foi liberado no Supabase.',
+validation_failed:'Confira o usuário e a senha.',email_provider_disabled:'O acesso por e-mail está desativado no Supabase.',
+over_request_rate_limit:'Muitas tentativas. Espere alguns minutos e tente de novo.',user_banned:'Esta conta está bloqueada.'};
 const erroAuth=e=>ERROS[e?.code]||(/api key/i.test(e?.message||'')?'A chave do Supabase não foi aceita. Confira o config.js.':e?.name==='AuthRetryableFetchError'||!e?.status?'Sem conexão com o servidor. Verifique a internet e tente de novo.':'Não foi possível concluir. Tente de novo.');
 $('fl').onsubmit=async ev=>{
- ev.preventDefault();let email=$('le1').value.trim();if(!criar&&/^[\w.-]+$/.test(low(email)))email=low(email)+SUFIXO;const password=$('ls1').value,E=(m,i)=>{recado(m,1);$(i).focus()};
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return E(email?(criar?'E-mail inválido. Confira o endereço.':'Usuário ou e-mail inválido.'):criar?'Informe seu e-mail.':'Informe seu usuário ou e-mail.','le1');
+ ev.preventDefault();let email=$('le1').value.trim();if(/^[\w.-]+$/.test(low(email)))email=low(email)+SUFIXO;const password=$('ls1').value,E=(m,i)=>{recado(m,1);$(i).focus()};
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return E(email?'Usuário inválido.':'Informe seu usuário.','le1');
  if(!password)return E('Informe sua senha.','ls1');
- if(criar&&password.length<8)return E('Senha curta. Use pelo menos 8 caracteres.','ls1');
- if(criar&&password!==$('ls2').value)return E('As senhas não são iguais.','ls2');
- const b=$('le2'),c=criar;b.disabled=$('ae').disabled=$('ac').disabled=true;b.textContent=c?'Criando…':'Entrando…';recado('');
+ const b=$('le2');b.disabled=true;b.textContent='Entrando…';recado('');
  let error=null,data=null;
- try{({data,error}=c?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password}))}catch(x){error=x}
- b.disabled=$('ae').disabled=$('ac').disabled=false;b.textContent=c?'Criar conta':'Entrar';
+ try{({data,error}=await sb.auth.signInWithPassword({email,password}))}catch(x){error=x}
+ b.disabled=false;b.textContent='Entrar';
  if(error)return recado(erroAuth(error),1);
- if(data.session)return sessao(data.session);
- // com confirmação ativa, o Supabase não cria sessão; conta repetida volta sem identidades
- if(data.user?.identities&&!data.user.identities.length)return recado(ERROS.user_already_exists,1);
- modo(false);$('ls1').value=$('ls2').value='';recado('Conta criada. Abra o link enviado para '+email+' e depois entre aqui.')};
+ sessao(data.session)};
 $('sair').onclick=async()=>{$('sair').disabled=true;try{await sb.auth.signOut({scope:'local'})}catch{}$('sair').disabled=false;sessao(null)};
 // instalar como aplicativo (computador e celular)
 let convite=null;
