@@ -58,6 +58,13 @@ aside :focus-visible{outline-color:#fff}.ex{display:grid;grid-template-columns:m
 #menu{display:none}
 .oficina nav,.oficina .acts{display:none!important}#fo{max-width:640px}#fo .pri{width:100%;min-height:52px;font-size:17px;margin-top:16px}#ok{max-width:640px;padding:14px 16px;border-radius:12px;background:var(--soft);font-weight:600;color:var(--gt)}#ok:empty{display:none}
 .oficina #app{margin-top:24px}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237b93a1' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.fix{overflow-x:hidden}.oficina main.w,#fo,#ok{max-width:none}
+/* oficina em tela grande: o formulário ocupa a janela toda */
+@media(min-width:901px) and (min-height:620px){.oficina>div:has(>main){display:flex;flex-direction:column;min-height:100dvh}.oficina .top{max-width:none;padding-inline:36px}.oficina main{flex:1;display:flex;width:100%;padding:28px 36px 32px}.oficina #msg{margin:auto}#v-oficina,#fo{flex:1;display:flex;flex-direction:column}
+#fo .f{flex:1;grid-auto-rows:1fr;gap:clamp(14px,2.4vh,30px) 28px;margin:0 0 clamp(16px,2.4vh,30px)}#fo label{display:flex;flex-direction:column;justify-content:center;font-size:clamp(16px,2vh,21px)}#fo label .sm{font-size:.85em}
+#fo label input,#fo label select{flex:1;min-height:48px;max-height:170px;margin-top:8px;padding-left:18px;font-size:clamp(17px,2.4vh,25px)}#fo .prev,#ok{font-size:clamp(16px,2.1vh,22px);padding:clamp(14px,2vh,24px) 20px;border-radius:12px}#ok{margin:18px 0 0}
+#fo .pri{min-height:clamp(56px,9vh,96px);border-radius:48px;font-size:clamp(18px,2.4vh,25px)}#fo:has(+#ok:not(:empty)) .prev{display:none}}
 #app{display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:0 12px 22px;padding:8px 14px;background:transparent;border-color:#fff;color:#fff;text-align:left;line-height:1.2}#app svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 @media(max-width:900px){body{grid-template-columns:164px minmax(0,1fr)}.logo{padding:14px 14px 18px}nav{padding:16px 8px}nav a{padding:0 11px;gap:9px;font-size:16px}}
 @media(max-width:600px){body{display:block}aside{position:fixed;inset:0 auto 0 0;width:min(264px,80vw);z-index:8;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}.aberto aside{transform:none;visibility:visible}.mini{display:block;flex:none;margin-block:14px;width:84px;background:#fff;border-radius:18px;padding:6px}.mini svg{display:block;width:100%}.top{column-gap:12px!important}.aberto #veu{display:block;position:fixed;inset:0;z-index:7;background:#04121bb0}
@@ -130,7 +137,7 @@ dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:m
 <label for="oq">Quantidade<input id="oq" inputmode="decimal" autocomplete="off"></label>
 <label for="od">Data de retirada<input id="od" type="date"></label>
 <label for="op">Retirado por<input id="op" autocomplete="off" maxlength="120"></label>
-<label for="os">Solicitado por <span class="sm">(opcional)</span><input id="os" autocomplete="off" maxlength="120"></label></div>
+<label for="os"><span>Solicitado por <span class="sm">(opcional)</span></span><input id="os" autocomplete="off" maxlength="120"></label></div>
 <div class="prev" id="ov" aria-live="polite"></div><p class="err" id="oe" role="alert"></p>
 <button class="pri" id="ob">Registrar retirada</button></form><p id="ok" role="status"></p></section>
 </main></div>
