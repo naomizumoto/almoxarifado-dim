@@ -54,7 +54,8 @@ nav{display:grid;gap:6px;padding:22px 12px}
 nav a{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:23px;color:#fff;text-decoration:none;font-weight:600;font-size:17px}
 nav a:hover{background:#ffffff26}nav a[aria-current]{background:var(--sol);color:#0c2b3d}
 nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-aside :focus-visible{outline-color:#fff}#menu{display:none}
+aside :focus-visible{outline-color:#fff}.ex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+#menu{display:none}
 .oficina nav,.oficina .acts{display:none!important}#fo{max-width:640px}#fo .pri{width:100%;min-height:52px;font-size:17px;margin-top:16px}#ok{max-width:640px;padding:14px 16px;border-radius:12px;background:var(--soft);font-weight:600;color:var(--gt)}#ok:empty{display:none}
 .oficina #app{margin-top:24px}
 #app{display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:0 12px 22px;padding:8px 14px;background:transparent;border-color:#fff;color:#fff;text-align:left;line-height:1.2}#app svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -114,15 +115,15 @@ dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:m
 <main class="w">
 <div id="msg" class="msg" role="status">Carregando o estoque…</div>
 <section id="v-inicio" hidden><div class="sig" role="group" aria-label="Situação do estoque">
-<button id="s1" data-sig="1"><span class="num" id="n1">–</span><b>Repor já</b><span>no mínimo ou abaixo</span></button>
-<button id="s2" data-sig="2"><span class="num" id="n2">–</span><b>Atenção</b><span>no ponto de reposição</span></button>
-<button id="s3" data-sig="3"><span class="num" id="n3">–</span><b>Em dia</b><span>acima da reposição</span></button></div>
+<button id="s1" data-sig="1"><span class="num" id="n1">–</span><b>Repor já</b><span>No mínimo ou abaixo</span></button>
+<button id="s2" data-sig="2"><span class="num" id="n2">–</span><b>Atenção</b><span>No ponto de reposição</span></button>
+<button id="s3" data-sig="3"><span class="num" id="n3">–</span><b>Em dia</b><span>Acima da reposição</span></button></div>
 <div class="co ini"><div><h2>Precisa repor</h2><div id="irep"></div><div class="bar"><button id="copy">Copiar lista</button><button data-ir="r">Ver todos</button></div></div>
 <div><h2>Últimas movimentações</h2><div id="imov"></div></div></div></section>
 <section id="v-produtos" hidden><div class="bar"><input id="q" type="search" placeholder="Buscar item" aria-label="Buscar item"><select id="fs" aria-label="Setor"></select><select id="fm" aria-label="Situação"><option value="">Toda situação</option><option value="r">Precisa repor</option><option value="1">Repor já</option><option value="2">Atenção</option><option value="3">Em dia</option></select><button id="xls">Baixar Excel</button><button class="pri" data-new="item">Novo item</button></div><p class="sm" id="qt"></p><div id="lista"></div></section>
 <section id="v-retiradas" hidden><div class="bar"><input id="qr" type="search" placeholder="Buscar item ou pessoa" aria-label="Buscar retirada"><select id="mr" aria-label="Mês"></select><select id="ur" aria-label="Usuário"></select></div><p class="sm" id="tr"></p><table class="stack"><thead><tr><th>Data<th>Item<th class="n">Quantidade<th class="n">Preço unit.<th class="n">Total<th>Retirado por<th>Solicitado por<th>Usuário<th></tr></thead><tbody id="lr"></tbody></table></section>
 <section id="v-entradas" hidden><div class="bar"><input id="qe" type="search" placeholder="Buscar item, fornecedor ou nota" aria-label="Buscar entrada"><select id="me" aria-label="Mês"></select></div><p class="sm" id="te"></p><table class="stack"><thead><tr><th>Data<th>Item<th class="n">Quantidade<th class="n">Preço unit.<th class="n">Total<th>Fornecedor<th>Nota fiscal<th>Recebido por<th></tr></thead><tbody id="le"></tbody></table></section>
-<section id="v-consumo" hidden><div class="bar"><select id="mc" aria-label="Mês" style="flex:0 1 240px"></select></div><div class="co" style="margin-bottom:32px;row-gap:16px"><p style="margin:0"><span class="num big" id="ct"></span><br><span class="sm" id="cs"></span></p><p style="margin:0"><span class="num big" id="ve"></span><br><span class="sm">valor total em estoque hoje, em todos os setores</span></p></div><div class="co" id="cg"></div></section>
+<section id="v-consumo" hidden><div class="bar"><select id="mc" aria-label="Mês" style="flex:0 1 240px"></select></div><div class="co" style="margin-bottom:32px;row-gap:16px"><p style="margin:0"><span class="num big" id="ct"></span><br><span class="sm" id="cs"></span></p><p style="margin:0"><span class="num big" id="ve"></span><br><span class="sm">Valor total em estoque hoje, em todos os setores</span></p></div><div class="co" id="cg"></div></section>
 <section id="v-setores" hidden><div class="bar"><button class="pri" data-new="setor">Novo setor</button></div><table><thead><tr><th>Setor<th class="n">Itens<th></tr></thead><tbody id="ls"></tbody></table></section>
 <section id="v-oficina" hidden><form id="fo" novalidate><div class="f">
 <label class="full" for="oi">Item<select id="oi"><option value="">Escolha…</option></select></label>
@@ -179,10 +180,10 @@ function movs(){
  $('lr').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',nf(x.qtd),1)}${td('Preço unit.',rs(preco(x.item,x.data)),1)}${td('Total',rs(total(x)),1)}${td('Retirado por',esc(x.por))}${td('Solicitado por',esc(x.solicitante))}${td('Usuário',esc(x.usuario)||'<span class="sm">–</span>')}<td>${bt('retirada',x)}</td></tr>`).join('');
  l=mov('entradas',$('qe').value,$('me').value);
  $('te').textContent=`${l.length} entrada${l.length===1?'':'s'}, ${rs(soma(l,x=>x.qtd*(x.preco||0)))}`;
- $('le').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',nf(x.qtd),1)}${td('Preço unit.',x.preco==null?'':rs(x.preco),1)}${td('Total',x.preco==null?'':rs(x.qtd*x.preco),1)}${td('Fornecedor',esc(x.fornecedor))}${td('Nota fiscal',esc(x.nf))}${td('Recebido por',esc(x.recebido))}<td>${bt('entrada',x)}</td></tr>`).join('')}
+ $('le').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',`${nf(x.qtd)} ${esc(item(x.item)?.unidade)}${x.pu?`<br><span class="sm">${outra(x.un,item(x.item))?nf(x.qr)+' '+esc(mi(x.un)):esc(cap(x.un))} com ${nf(x.pu)}</span>`:''}`,1)}${td('Preço unit.',x.preco==null?'':rs(x.preco),1)}${td('Total',x.preco==null?'':rs(x.qtd*x.preco),1)}${td('Fornecedor',esc(x.fornecedor))}${td('Nota fiscal',esc(x.nf))}${td('Recebido por',esc(x.recebido))}<td>${bt('entrada',x)}</td></tr>`).join('')}
 function consumo(){
  const m=$('mc').value,l=D.retiradas.filter(x=>!m||(x.data||'').startsWith(m)),T=soma(l,total);
- $('ct').textContent=rs(T);$('ve').textContent=rs(soma(rows,i=>Math.max(0,i.saldo)*i.preco));$('cs').textContent=`retirados do almoxarifado em ${l.length} retirada${l.length===1?'':'s'}`;
+ $('ct').textContent=rs(T);$('ve').textContent=rs(soma(rows,i=>Math.max(0,i.saldo)*i.preco));$('cs').textContent=`Retirados do almoxarifado em ${l.length} retirada${l.length===1?'':'s'}`;
  const g=(t,f,cr)=>{const o={};l.forEach(x=>{const k=f(x)||'Não informado';o[k]=(o[k]||0)+total(x)});const e=Object.entries(o).sort(cr?(a,b)=>a[0]<b[0]?-1:1:(a,b)=>b[1]-a[1]),M=Math.max(...e.map(x=>x[1]),1);
  return`<div><h2>${t}</h2>${e.map(([k,v])=>`<div class="hb"><div><span>${esc(cr&&/^\d/.test(k)?mes(k):k)}</span><b>${rs(v)}</b></div><i style="width:${v/M*100}%"></i></div>`).join('')||'<p class="sm">Sem retiradas no período.</p>'}</div>`};
  $('cg').innerHTML=g('Por setor',x=>item(x.item)?.setor)+g('Por item',x=>item(x.item)?.nome)+g('Por solicitante',x=>x.solicitante)+(m?g('Por quem retirou',x=>x.por):g('Por mês',x=>(x.data||'').slice(0,7),1))}
@@ -206,36 +207,43 @@ $('menu').onclick=()=>gaveta(true);$('veu').onclick=()=>gaveta(false);addEventLi
 addEventListener('hashchange',ir);
 
 const COL={item:'itens',retirada:'retiradas',entrada:'entradas',setor:'setores'};
+// primeira letra maiúscula nos textos; símbolos como kg e ml ficam como são
+const cap=s=>{s=String(s??'').trim();return/^(kg|g|mg|ml|l|m|cm|mm)$/i.test(s)?s.toLowerCase():s.charAt(0).toUpperCase()+s.slice(1)},mi=s=>/^.[a-zà-ú]/.test(s=String(s??''))?s.charAt(0).toLowerCase()+s.slice(1):s;
+// entrada em unidade diferente da do estoque é convertida: 2 caixas com 12 rolos = 24 rolos
+const outra=(un,i)=>!!un&&!!i&&low(un)!==low(i.unidade),fator=(un,i,por)=>outra(un,i)&&por>0?por:1;
 const TT={item:['Novo item','Editar item'],retirada:['Registrar retirada','Editar retirada'],entrada:['Registrar entrada','Editar entrada'],setor:['Novo setor','Editar setor']};
 // campo: chave, rótulo, tipo (t texto, n número, d data, i item, s setor), obrigatório, linha inteira
 const CP={retirada:[['item','Item','i',1,1],['qtd','Quantidade','n',1],['data','Data de retirada','d',1],['por','Retirado por','t',1],['solicitante','Solicitado por','t']],
-entrada:[['item','Item','i',1,1],['qtd','Quantidade','n',1],['preco','Preço pago (unit.)','n'],['data','Data de entrada','d',1],['fornecedor','Fornecedor','t'],['nf','Nota fiscal','t'],['recebido','Recebido por','t']],
+entrada:[['item','Item','i',1,1],['qr','Quantidade','n',1],['un','Unidade','t',1],['pu','Quantidade por unidade','n',0,1],['preco','Preço pago por unidade','n'],['data','Data de entrada','d',1],['fornecedor','Fornecedor','t'],['nf','Nota fiscal','t'],['recebido','Recebido por','t']],
 item:[['nome','Item','t',1,1],['unidade','Unidade','t',1],['setor','Setor','s',1],['inicial','Estoque inicial','n',1],['precoInicial','Preço inicial','n'],['min','Estoque mínimo (vermelho)','n',1],['rep','Ponto de reposição (amarelo)','n',1]],setor:[['nome','Nome do setor','t',1,1]]};
 function form(tipo,id,vals={}){
  const old=id&&D[COL[tipo]].find(x=>x.id===id);if(id&&!old)return;
  const v={...(old||{data:hoje()})};for(const c of CP[tipo])if(c[2]==='n'&&v[c[0]]!=null)v[c[0]]=String(v[c[0]]).replace('.',',');Object.assign(v,vals);
- cur={tipo,id,old};
- const pes=[...new Set([...D.retiradas.flatMap(x=>[x.por,x.solicitante]),...D.entradas.map(x=>x.recebido)].filter(Boolean))].sort(),dl={por:pes,solicitante:pes,recebido:pes,fornecedor:[...new Set(D.entradas.map(x=>x.fornecedor).filter(Boolean))],unidade:[...new Set(D.itens.map(x=>x.unidade))]};
+ if(tipo==='entrada'){const i=item(v.item),f=old?fator(old.un,i,old.pu):1;v.un=cap(v.un||i?.unidade);if(old){v.qr??=String(old.qtd).replace('.',',');if(f>1&&old.preco!=null)v.preco=String(Math.round(old.preco*f*100)/100).replace('.',',')}}
+ if(v.unidade)v.unidade=cap(v.unidade);
+ cur={tipo,id,old,un:v.un};
+ const pes=[...new Set([...D.retiradas.flatMap(x=>[x.por,x.solicitante]),...D.entradas.map(x=>x.recebido)].filter(Boolean))].sort(),dl={por:pes,solicitante:pes,recebido:pes,fornecedor:[...new Set(D.entradas.map(x=>x.fornecedor).filter(Boolean))],unidade:[...new Set(D.itens.map(x=>cap(x.unidade)))]};dl.un=[...new Set(['Caixa','Pacote','Fardo','Unidade','Litro','kg','Galão','Rolo','Saco',...dl.unidade])];
  const sel=(k,l)=>`<select id="f-${k}"><option value="">Escolha…</option>${l.map(([a,b])=>`<option value="${esc(a)}"${a===v[k]?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
- $('dlg').innerHTML=`<form novalidate><h2 id="dt">${TT[tipo][id?1:0]}</h2><div class="f">${CP[tipo].map(([k,l,t,o,full])=>`<label class="${full?'full':''}" for="f-${k}">${l}${o?'':' <span class="sm">(opcional)</span>'}${t==='i'?sel(k,[...rows].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(i=>[i.id,`${i.nome} (${nf(i.saldo)} ${i.unidade})`])):t==='s'?sel(k,setores().map(s=>[s.nome,s.nome])):`<input id="f-${k}" ${t==='d'?'type="date"':t==='n'?'inputmode="decimal"':dl[k]?`list="l-${k}"`:''} autocomplete="off" value="${esc(v[k])}">${dl[k]?`<datalist id="l-${k}">${dl[k].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`}</label>`).join('')}</div>${tipo==='retirada'||tipo==='entrada'?'<div class="prev" id="prev" aria-live="polite"></div>':''}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" data-fecha>Cancelar</button><button class="pri" id="salvar">Salvar</button></div></form>`;
+ $('dlg').innerHTML=`<form novalidate><h2 id="dt">${TT[tipo][id?1:0]}</h2><div class="f">${CP[tipo].map(([k,l,t,o,full])=>`<label class="${full?'full':''}" for="f-${k}">${l}${o?'':' <span class="sm">(opcional)</span>'}${t==='i'?sel(k,[...rows].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(i=>[i.id,`${i.nome} (${nf(i.saldo)} ${i.unidade})`])):t==='s'?sel(k,setores().map(s=>[s.nome,s.nome])):`${k==='pu'?'<span class="ex">':''}<input id="f-${k}" ${t==='d'?'type="date"':t==='n'?'inputmode="decimal"':dl[k]?`list="l-${k}"`:''} autocomplete="off" value="${esc(v[k])}">${dl[k]?`<datalist id="l-${k}">${dl[k].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}${k==='pu'?'<span class="sm">Ex.: 1 caixa com 12 rolos, digite 12</span></span>':''}`}</label>`).join('')}</div>${tipo==='retirada'||tipo==='entrada'?'<div class="prev" id="prev" aria-live="polite"></div>':''}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" data-fecha>Cancelar</button><button class="pri" id="salvar">Salvar</button></div></form>`;
  if(!$('dlg').open)$('dlg').showModal();
- const F=$('dlg').firstChild;F.oninput=()=>{$('err').textContent='';previa()};F.onsubmit=e=>{e.preventDefault();salvar()};
+ const F=$('dlg').firstChild;F.oninput=e=>{if(tipo==='entrada'&&e.target.id==='f-item'&&(!$('f-un').value||$('f-un').value===cur.un))$('f-un').value=cur.un=cap(item(e.target.value)?.unidade);$('err').textContent='';previa()};F.onsubmit=e=>{e.preventDefault();salvar()};
  previa();const a=CP[tipo].find(c=>!v[c[0]]);if(a)$('f-'+a[0]).focus()}
 const ler=()=>Object.fromEntries(CP[cur.tipo].map(([k])=>[k,$('f-'+k).value.trim()]));
 const base=id=>{const r=rows.find(x=>x.id===id),o=cur.old;return r.saldo+(o&&o.item===id?(cur.tipo==='retirada'?o.qtd:-o.qtd):0)};
-function previa(){const p=$('prev');if(!p)return;const v=ler(),i=item(v.item),q=num(v.qtd);
+function previa(){const p=$('prev');if(!p)return;const v=ler(),i=item(v.item),en=cur.tipo==='entrada',por=num(v.pu),f=en?fator(v.un,i,por):1,q=num(en?v.qr:v.qtd)*f;
+ if(en&&outra(v.un,i)&&!(por>0)){p.textContent=`O estoque deste item é contado em ${mi(i.unidade)}. Informe a quantidade por unidade para converter.`;return}
  if(!i||!(q>0)){p.textContent=i?`Saldo atual: ${nf(base(i.id))} ${i.unidade}`:'Escolha o item e a quantidade para ver o saldo final.';return}
- const s=base(i.id)+(cur.tipo==='retirada'?-q:q),k=sinal(s,i),pr=cur.tipo==='entrada'?num(v.preco):preco(i.id,v.data);
- p.innerHTML=`Saldo passa de ${nf(base(i.id))} para <b class="c${k}">${nf(s)} ${esc(i.unidade)}, ${NS[k].toLowerCase()}</b>${pr>=0?`<br>Total: ${rs(q*pr)}`:''}`}
+ const s=base(i.id)+(cur.tipo==='retirada'?-q:q),k=sinal(s,i),pr=en?num(v.preco)/f:preco(i.id,v.data);
+ p.innerHTML=`${en&&outra(v.un,i)?`${esc(cap(v.un))}: ${nf(num(v.qr))} × ${nf(por)} = <b>${nf(q)} ${esc(i.unidade)}</b><br>`:en&&por>0?`${esc(cap(v.un))} com ${nf(por)} cada<br>`:''}Saldo passa de ${nf(base(i.id))} para <b class="c${k}">${nf(s)} ${esc(i.unidade)}, ${NS[k].toLowerCase()}</b>${pr>=0?`<br>Total: ${rs(q*pr)}`:''}`}
 
 // ---------- Supabase ----------
 // nome do campo no app -> coluna no banco
 const MAPA={setores:{nome:'nome'},
 itens:{nome:'nome',unidade:'unidade',setor:'setor',inicial:'estoque_inicial',precoInicial:'preco_inicial',min:'estoque_minimo',rep:'ponto_reposicao'},
-entradas:{item:'item_id',qtd:'quantidade',preco:'preco_unitario',fornecedor:'fornecedor',data:'data_entrada',nf:'nota_fiscal',recebido:'recebido_por'},
+entradas:{item:'item_id',qtd:'quantidade',preco:'preco_unitario',fornecedor:'fornecedor',data:'data_entrada',nf:'nota_fiscal',recebido:'recebido_por',un:'unidade_recebida',qr:'quantidade_recebida',pu:'quantidade_por_unidade'},
 retiradas:{item:'item_id',qtd:'quantidade',por:'retirado_por',data:'data_retirada',solicitante:'solicitado_por',usuario:'usuario'}};
-const NUM=['inicial','precoInicial','min','rep','qtd','preco'];
-const deLinha=(t,l)=>{const o={id:l.id,criado:Date.parse(l.criado_em)||0};for(const[k,c]of Object.entries(MAPA[t]))o[k]=NUM.includes(k)&&l[c]!=null?Number(l[c]):l[c];return o};
+const NUM=['inicial','precoInicial','min','rep','qtd','preco','qr','pu'],TXT=['por','solicitante','fornecedor','recebido'];
+const deLinha=(t,l)=>{const o={id:l.id,criado:Date.parse(l.criado_em)||0};for(const[k,c]of Object.entries(MAPA[t]))o[k]=NUM.includes(k)&&l[c]!=null?Number(l[c]):TXT.includes(k)?cap(l[c]):l[c];return o};
 const paraLinha=(t,d)=>{const l={};for(const[k,c]of Object.entries(MAPA[t]))l[c]=d[k]??null;if(d.id)l.id=d.id;if(d.criado)l.criado_em=new Date(d.criado).toISOString();return l};
 let sb=null,usuario=null,papel='',ofi=[],canal=null,vez=0,aoVivo=null,carregando=false,denovo=false,fila=[],pend=0,ts,tr;
 function estado(m,e='ok'){clearTimeout(ts);$('st').textContent=m;$('st').dataset.e=e}
@@ -270,7 +278,8 @@ async function salvar(){
  const {tipo,id,old}=cur,v=ler(),E=m=>{$('err').textContent=m},d={};
  for(const [k,l,t,o] of CP[tipo]){
   if(!v[k]){if(o)return E(`Preencha: ${l}.`),$('f-'+k).focus();if(t!=='n')d[k]='';continue}
-  if(t==='n'){const n=num(v[k]);if(!(n>=0)||(k==='qtd'&&!n))return E(`${l}: informe um número ${k==='qtd'?'maior que zero':'válido'}.`),$('f-'+k).focus();d[k]=n}else d[k]=v[k]}
+  if(t==='n'){const n=num(v[k]);if(!(n>=0)||(['qtd','qr','pu'].includes(k)&&!n))return E(`${l}: informe um número ${['qtd','qr','pu'].includes(k)?'maior que zero':'válido'}.`),$('f-'+k).focus();d[k]=n}else d[k]=t==='t'&&k!=='nf'?k==='unidade'?mi(v[k]):cap(v[k]):v[k]}
+ if(tipo==='entrada'){const i=item(d.item);if(outra(d.un,i)&&!d.pu)return E(`Preencha a quantidade por unidade: o estoque deste item é contado em ${mi(i.unidade)}.`),$('f-pu').focus();const f=fator(d.un,i,d.pu);d.qtd=Math.round(d.qr*f*1000)/1000;if(d.preco!=null)d.preco=Math.round(d.preco/f*10000)/10000}
  if(tipo==='retirada'&&d.qtd>base(d.item))return E(`Quantidade maior que o saldo. Disponível: ${nf(base(d.item))} (${item(d.item).unidade}).`);
  if(tipo==='item'&&d.rep<d.min)return E('O ponto de reposição deve ser igual ou maior que o estoque mínimo.');
  if((tipo==='item'||tipo==='setor')&&D[COL[tipo]].some(x=>x.id!==id&&low(x.nome)===low(d.nome)))return E('Já existe um cadastro com esse nome.');
@@ -305,7 +314,7 @@ const lib=()=>window.XLSX?Promise.resolve():new Promise((r,j)=>{const s=document
 function planilha(){const X=XLSX,w=X.utils.book_new(),dt=d=>d?{t:'n',v:Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))/864e5+25569,z:'dd/mm/yyyy'}:null,add=(n,a)=>{const s=X.utils.aoa_to_sheet(a);s['!cols']=a[0].map((h,j)=>({wch:Math.max(12,...a.map(r=>typeof r[j]==='string'?r[j].length+2:0))}));X.utils.book_append_sheet(w,s,n)};
  add('Estoque',[['Sinal','Item','Unidade','Saldo atual','Estoque mínimo','Ponto de reposição','Estoque inicial','Entradas','Retiradas','Valor retirado','Preço unitário','Preço inicial','Setor'],...rows.map(i=>[NS[i.sig],i.nome,i.unidade,i.saldo,i.min,i.rep,i.inicial,i.ent,i.ret,i.vret,i.preco,i.precoInicial??null,i.setor])]);
  add('Retiradas',[['Item','Quantidade','Preço pago (unit.)','Total','Retirado por','Data de retirada','Solicitado por','Usuário'],...[...D.retiradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,preco(x.item,x.data),total(x),x.por,dt(x.data),x.solicitante,x.usuario])]);
- add('Entradas',[['Item','Quantidade','Preço pago (unit.)','Total','Fornecedor','Data de entrada','Nota fiscal','Recebido por'],...[...D.entradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,x.preco??null,x.preco==null?null:x.qtd*x.preco,x.fornecedor,dt(x.data),x.nf,x.recebido])]);
+ add('Entradas',[['Item','Quantidade','Preço pago (unit.)','Total','Fornecedor','Data de entrada','Nota fiscal','Recebido por','Quantidade recebida','Unidade recebida','Quantidade por unidade'],...[...D.entradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,x.preco??null,x.preco==null?null:x.qtd*x.preco,x.fornecedor,dt(x.data),x.nf,x.recebido,x.qr??x.qtd,cap(x.un||item(x.item)?.unidade),x.pu??null])]);
  add('Setores',[['Setores'],...setores().map(s=>[s.nome])]);return w}
 const aviso=m=>{$('msg').hidden=false;$('msg').textContent=m};
 $('xls').onclick=async()=>{try{await lib();XLSX.writeFile(planilha(),'Controle de Almoxarifado '+hoje()+'.xlsx')}catch{toast('Não foi possível gerar o arquivo agora.')}};
@@ -358,7 +367,7 @@ function previaO(){const i=itemO(),q=num($('oq').value);
  $('ov').textContent=!i?'Escolha o item e a quantidade.':!(q>0)?`Saldo atual: ${nf(i.saldo)} ${i.unidade}`:q>i.saldo?`Só há ${nf(i.saldo)} ${i.unidade} em estoque.`:`Saldo passa de ${nf(i.saldo)} para ${nf(Math.round((i.saldo-q)*1000)/1000)} ${i.unidade}.`}
 $('fo').oninput=()=>{$('oe').textContent=$('ok').textContent='';previaO()};
 $('fo').onsubmit=async ev=>{
- ev.preventDefault();const i=itemO(),q=num($('oq').value),por=$('op').value.trim(),E=(m,k)=>{$('oe').textContent=m;$(k).focus()};
+ ev.preventDefault();const i=itemO(),q=num($('oq').value),por=cap($('op').value),E=(m,k)=>{$('oe').textContent=m;$(k).focus()};
  $('ok').textContent='';
  if(!i)return E('Escolha o item.','oi');
  if(!(q>0))return E('Informe uma quantidade maior que zero.','oq');
@@ -366,7 +375,7 @@ $('fo').onsubmit=async ev=>{
  if(!$('od').value)return E('Informe a data.','od');
  if(!por)return E('Informe quem está retirando.','op');
  const b=$('ob');b.disabled=true;b.textContent='Registrando…';const v=vez;
- const x=await enviar(()=>sb.rpc('registrar_retirada',{p_item:i.id,p_quantidade:q,p_data:$('od').value,p_por:por,p_solicitante:$('os').value.trim()}));
+ const x=await enviar(()=>sb.rpc('registrar_retirada',{p_item:i.id,p_quantidade:q,p_data:$('od').value,p_por:por,p_solicitante:cap($('os').value)}));
  b.disabled=false;b.textContent='Registrar retirada';if(v!==vez)return;
  if(x.erro){$('oe').textContent=falha(x.erro);carregarOficina();return}
  $('fo').reset();$('od').value=hoje();$('ok').textContent=`Retirada registrada: ${i.nome}, ${nf(q)} (${i.unidade}), por ${por}.`;
