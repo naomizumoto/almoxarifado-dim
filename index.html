@@ -120,7 +120,7 @@ dialog{border:0;border-radius:22px;background:var(--bg);color:var(--ink);width:m
 <div class="co ini"><div><h2>Precisa repor</h2><div id="irep"></div><div class="bar"><button id="copy">Copiar lista</button><button data-ir="r">Ver todos</button></div></div>
 <div><h2>Últimas movimentações</h2><div id="imov"></div></div></div></section>
 <section id="v-produtos" hidden><div class="bar"><input id="q" type="search" placeholder="Buscar item" aria-label="Buscar item"><select id="fs" aria-label="Setor"></select><select id="fm" aria-label="Situação"><option value="">Toda situação</option><option value="r">Precisa repor</option><option value="1">Repor já</option><option value="2">Atenção</option><option value="3">Em dia</option></select><button id="xls">Baixar Excel</button><button class="pri" data-new="item">Novo item</button></div><p class="sm" id="qt"></p><div id="lista"></div></section>
-<section id="v-retiradas" hidden><div class="bar"><input id="qr" type="search" placeholder="Buscar item ou pessoa" aria-label="Buscar retirada"><select id="mr" aria-label="Mês"></select></div><p class="sm" id="tr"></p><table class="stack"><thead><tr><th>Data<th>Item<th class="n">Quantidade<th class="n">Preço unit.<th class="n">Total<th>Retirado por<th>Solicitado por<th></tr></thead><tbody id="lr"></tbody></table></section>
+<section id="v-retiradas" hidden><div class="bar"><input id="qr" type="search" placeholder="Buscar item ou pessoa" aria-label="Buscar retirada"><select id="mr" aria-label="Mês"></select><select id="ur" aria-label="Usuário"></select></div><p class="sm" id="tr"></p><table class="stack"><thead><tr><th>Data<th>Item<th class="n">Quantidade<th class="n">Preço unit.<th class="n">Total<th>Retirado por<th>Solicitado por<th>Usuário<th></tr></thead><tbody id="lr"></tbody></table></section>
 <section id="v-entradas" hidden><div class="bar"><input id="qe" type="search" placeholder="Buscar item, fornecedor ou nota" aria-label="Buscar entrada"><select id="me" aria-label="Mês"></select></div><p class="sm" id="te"></p><table class="stack"><thead><tr><th>Data<th>Item<th class="n">Quantidade<th class="n">Preço unit.<th class="n">Total<th>Fornecedor<th>Nota fiscal<th>Recebido por<th></tr></thead><tbody id="le"></tbody></table></section>
 <section id="v-consumo" hidden><div class="bar"><select id="mc" aria-label="Mês" style="flex:0 1 240px"></select></div><div class="co" style="margin-bottom:32px;row-gap:16px"><p style="margin:0"><span class="num big" id="ct"></span><br><span class="sm" id="cs"></span></p><p style="margin:0"><span class="num big" id="ve"></span><br><span class="sm">valor total em estoque hoje, em todos os setores</span></p></div><div class="co" id="cg"></div></section>
 <section id="v-setores" hidden><div class="bar"><button class="pri" data-new="setor">Novo setor</button></div><table><thead><tr><th>Setor<th class="n">Itens<th></tr></thead><tbody id="ls"></tbody></table></section>
@@ -174,9 +174,9 @@ const mov=(t,q,m)=>D[t].filter(x=>(!m||(x.data||'').startsWith(m))&&low([item(x.
 const bt=(t,x)=>`<button data-ed="${t}" data-id="${esc(x.id)}">Editar</button> <button data-del="${t}" data-id="${esc(x.id)}">Excluir</button>`;
 const td=(l,v,n)=>`<td data-l="${l}"${n?' class="n"':''}>${v}</td>`;
 function movs(){
- let l=mov('retiradas',$('qr').value,$('mr').value);
+ const us=$('ur').value;let l=mov('retiradas',$('qr').value,$('mr').value).filter(x=>!us||(x.usuario||'-')===us);
  $('tr').textContent=`${l.length} retirada${l.length===1?'':'s'}, ${rs(soma(l,total))}`;
- $('lr').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',nf(x.qtd),1)}${td('Preço unit.',rs(preco(x.item,x.data)),1)}${td('Total',rs(total(x)),1)}${td('Retirado por',esc(x.por))}${td('Solicitado por',esc(x.solicitante))}<td>${bt('retirada',x)}</td></tr>`).join('');
+ $('lr').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',nf(x.qtd),1)}${td('Preço unit.',rs(preco(x.item,x.data)),1)}${td('Total',rs(total(x)),1)}${td('Retirado por',esc(x.por))}${td('Solicitado por',esc(x.solicitante))}${td('Usuário',esc(x.usuario)||'<span class="sm">–</span>')}<td>${bt('retirada',x)}</td></tr>`).join('');
  l=mov('entradas',$('qe').value,$('me').value);
  $('te').textContent=`${l.length} entrada${l.length===1?'':'s'}, ${rs(soma(l,x=>x.qtd*(x.preco||0)))}`;
  $('le').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',nf(x.qtd),1)}${td('Preço unit.',x.preco==null?'':rs(x.preco),1)}${td('Total',x.preco==null?'':rs(x.qtd*x.preco),1)}${td('Fornecedor',esc(x.fornecedor))}${td('Nota fiscal',esc(x.nf))}${td('Recebido por',esc(x.recebido))}<td>${bt('entrada',x)}</td></tr>`).join('')}
@@ -190,7 +190,7 @@ function tudo(){
  if(!['itens','retiradas','entradas','setores'].every(k=>ok[k]))return;
  const f=document.activeElement,k=f?.dataset&&!f.id&&JSON.stringify(f.dataset);
  calc();opts($('fs'),[['','Todos os setores'],...setores().map(s=>[s.nome,s.nome])]);
- opts($('mr'),meses(D.retiradas));opts($('me'),meses(D.entradas));opts($('mc'),meses(D.retiradas));
+ opts($('mr'),meses(D.retiradas));opts($('ur'),[['','Todos os usuários'],...[...new Set(D.retiradas.map(x=>x.usuario||'-'))].sort().map(u=>[u,u==='-'?'Não registrado':u])]);opts($('me'),meses(D.entradas));opts($('mc'),meses(D.retiradas));
  inicio();lista();movs();consumo();
  $('ls').innerHTML=setores().map(s=>`<tr><td><b>${esc(s.nome)}</b></td><td class="n">${D.itens.filter(i=>i.setor===s.nome).length}</td><td>${bt('setor',s)}</td></tr>`).join('');
  $('msg').hidden=true;$('bRet').disabled=$('bEnt').disabled=!D.itens.length;ir();
@@ -233,7 +233,7 @@ function previa(){const p=$('prev');if(!p)return;const v=ler(),i=item(v.item),q=
 const MAPA={setores:{nome:'nome'},
 itens:{nome:'nome',unidade:'unidade',setor:'setor',inicial:'estoque_inicial',precoInicial:'preco_inicial',min:'estoque_minimo',rep:'ponto_reposicao'},
 entradas:{item:'item_id',qtd:'quantidade',preco:'preco_unitario',fornecedor:'fornecedor',data:'data_entrada',nf:'nota_fiscal',recebido:'recebido_por'},
-retiradas:{item:'item_id',qtd:'quantidade',por:'retirado_por',data:'data_retirada',solicitante:'solicitado_por'}};
+retiradas:{item:'item_id',qtd:'quantidade',por:'retirado_por',data:'data_retirada',solicitante:'solicitado_por',usuario:'usuario'}};
 const NUM=['inicial','precoInicial','min','rep','qtd','preco'];
 const deLinha=(t,l)=>{const o={id:l.id,criado:Date.parse(l.criado_em)||0};for(const[k,c]of Object.entries(MAPA[t]))o[k]=NUM.includes(k)&&l[c]!=null?Number(l[c]):l[c];return o};
 const paraLinha=(t,d)=>{const l={};for(const[k,c]of Object.entries(MAPA[t]))l[c]=d[k]??null;if(d.id)l.id=d.id;if(d.criado)l.criado_em=new Date(d.criado).toISOString();return l};
@@ -298,13 +298,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.ed)form(d.ed,d.id);else if(d.del)excluir(d.del,d.id);else if(d.ver)ver(d.ver);else if('fecha'in d)$('dlg').close();
  else if(d.sig||d.ir){$('q').value=$('fs').value='';$('fm').value=d.sig||d.ir;lista();location.hash='produtos';scrollTo(0,0)}
  else if(b.id==='limpar'){$('q').value=$('fs').value=$('fm').value='';lista()}});
-for(const i of['q','fs','fm'])$(i).addEventListener('input',lista);for(const i of['qr','mr','qe','me'])$(i).addEventListener('input',movs);$('mc').addEventListener('input',consumo);
+for(const i of['q','fs','fm'])$(i).addEventListener('input',lista);for(const i of['qr','mr','ur','qe','me'])$(i).addEventListener('input',movs);$('mc').addEventListener('input',consumo);
 $('copy').onclick=async()=>{const l=rows.filter(i=>i.sig<3);if(!l.length)return toast('Nada para repor agora.');
  try{await navigator.clipboard.writeText('Itens para repor, '+dia(hoje())+'\n'+l.map(i=>`${NS[i.sig]}: ${i.nome}, saldo ${nf(i.saldo)} (${i.unidade}), mínimo ${nf(i.min)}, reposição ${nf(i.rep)}, ${rs(i.preco)}`).join('\n'));toast(`Lista com ${l.length} itens copiada`)}catch{toast('O navegador não permitiu copiar.')}};
 const lib=()=>window.XLSX?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=j;document.head.append(s)});
 function planilha(){const X=XLSX,w=X.utils.book_new(),dt=d=>d?{t:'n',v:Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))/864e5+25569,z:'dd/mm/yyyy'}:null,add=(n,a)=>{const s=X.utils.aoa_to_sheet(a);s['!cols']=a[0].map((h,j)=>({wch:Math.max(12,...a.map(r=>typeof r[j]==='string'?r[j].length+2:0))}));X.utils.book_append_sheet(w,s,n)};
  add('Estoque',[['Sinal','Item','Unidade','Saldo atual','Estoque mínimo','Ponto de reposição','Estoque inicial','Entradas','Retiradas','Valor retirado','Preço unitário','Preço inicial','Setor'],...rows.map(i=>[NS[i.sig],i.nome,i.unidade,i.saldo,i.min,i.rep,i.inicial,i.ent,i.ret,i.vret,i.preco,i.precoInicial??null,i.setor])]);
- add('Retiradas',[['Item','Quantidade','Preço pago (unit.)','Total','Retirado por','Data de retirada','Solicitado por'],...[...D.retiradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,preco(x.item,x.data),total(x),x.por,dt(x.data),x.solicitante])]);
+ add('Retiradas',[['Item','Quantidade','Preço pago (unit.)','Total','Retirado por','Data de retirada','Solicitado por','Usuário'],...[...D.retiradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,preco(x.item,x.data),total(x),x.por,dt(x.data),x.solicitante,x.usuario])]);
  add('Entradas',[['Item','Quantidade','Preço pago (unit.)','Total','Fornecedor','Data de entrada','Nota fiscal','Recebido por'],...[...D.entradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,x.preco??null,x.preco==null?null:x.qtd*x.preco,x.fornecedor,dt(x.data),x.nf,x.recebido])]);
  add('Setores',[['Setores'],...setores().map(s=>[s.nome])]);return w}
 const aviso=m=>{$('msg').hidden=false;$('msg').textContent=m};
@@ -376,7 +376,7 @@ function desligar(){
  vez++;usuario=null;papel='';ofi=[];$('fl').hidden=false;document.body.classList.remove('oficina');$('fo').reset();$('oi').innerHTML='<option value="">Escolha…</option>';$('ov').textContent=$('oe').textContent=$('ok').textContent='';if(canal)sb.removeChannel(canal);canal=null;aoVivo=null;carregando=denovo=false;fila=[];clearTimeout(tr);clearTimeout(ts);
  for(const t of Object.keys(D)){D[t]=[];delete ok[t]}rows=[];
  if($('dlg').open)$('dlg').close();for(const i of['dlg','irep','imov','lista','lr','le','cg','ls','tr','te','ct','ve','cs','n1','n2','n3','em'])$(i).textContent='';
- for(const i of['fs','mr','me','mc'])$(i).innerHTML='';for(const i of['q','qr','qe','fm'])$(i).value='';
+ for(const i of['fs','mr','ur','me','mc'])$(i).innerHTML='';for(const i of['q','qr','qe','fm'])$(i).value='';
  $('toast').hidden=true;$('toast').textContent='';document.querySelectorAll('main>section').forEach(x=>x.hidden=true);aviso('Carregando o estoque…');estado('Conectando…','espera')}
 // logins curtos da equipe: "oficina" vira oficina@dim.local no Supabase
 const SUFIXO='@dim.local',nome=e=>String(e||'').endsWith(SUFIXO)?e.slice(0,-SUFIXO.length):e;
