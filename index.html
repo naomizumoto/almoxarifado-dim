@@ -170,13 +170,13 @@ const visiveis=()=>{const q=low($('q').value);return noSetor().filter(i=>naSit(i
 function lista(){
  const v=visiveis();$('qt').textContent=v.length===rows.length?`${v.length} itens. Clique no nome para ver preço, limites e histórico.`:`${v.length} de ${rows.length} itens`;
  $('lista').innerHTML=v.map(i=>{const mx=Math.max(i.saldo,i.rep*1.6,1),p=x=>Math.max(0,Math.min(100,x/mx*100));
- return`<div class="it"><button class="nm" data-ver="${esc(i.id)}"><b>${esc(i.nome)}</b><span class="sm">${esc(i.setor)}</span></button><div class="gg" role="img" aria-label="Saldo ${nf(i.saldo)}, mínimo ${nf(i.min)}, reposição ${nf(i.rep)}"><i class="b${i.sig}" style="width:${p(i.saldo)}%"></i><u style="left:${p(i.min)}%"></u><u style="left:${p(i.rep)}%"></u></div><div class="sd"><span class="num c${i.sig}">${nf(i.saldo)}</span> <span>${esc(i.unidade)}</span></div><div class="pr"><b class="c${i.sig}">${NS[i.sig]}</b></div><div class="mv"><button data-new="retirada" data-item="${esc(i.id)}" aria-label="Retirar ${esc(i.nome)}">Retirar</button><button data-new="entrada" data-item="${esc(i.id)}" aria-label="Dar entrada em ${esc(i.nome)}">Entrada</button></div></div>`}).join('')||`<div class="msg">${rows.length?'Nenhum item com esses filtros.<br><button id="limpar">Limpar filtros</button>':'Nenhum item cadastrado ainda.<br><button data-new="item">Cadastrar o primeiro item</button>'}</div>`}
+ return`<div class="it"><button class="nm" data-ver="${esc(i.id)}"><b>${esc(i.nome)}</b><span class="sm">${esc(i.setor)}</span></button><div class="gg" role="img" aria-label="Saldo ${qt(i,i.saldo)}, mínimo ${qt(i,i.min)}, reposição ${qt(i,i.rep)}"><i class="b${i.sig}" style="width:${p(i.saldo)}%"></i><u style="left:${p(i.min)}%"></u><u style="left:${p(i.rep)}%"></u></div><div class="sd"><span class="num c${i.sig}">${qt(i,i.saldo)}</span> <span>${esc(i.unidade+emb(i,i.saldo))}</span></div><div class="pr"><b class="c${i.sig}">${NS[i.sig]}</b></div><div class="mv"><button data-new="retirada" data-item="${esc(i.id)}" aria-label="Retirar ${esc(i.nome)}">Retirar</button><button data-new="entrada" data-item="${esc(i.id)}" aria-label="Dar entrada em ${esc(i.nome)}">Entrada</button></div></div>`}).join('')||`<div class="msg">${rows.length?'Nenhum item com esses filtros.<br><button id="limpar">Limpar filtros</button>':'Nenhum item cadastrado ainda.<br><button data-new="item">Cadastrar o primeiro item</button>'}</div>`}
 function inicio(){
  [1,2,3].forEach(k=>$('n'+k).textContent=rows.filter(i=>i.sig===k).length);
  const p=rows.filter(i=>i.sig<3);
- $('irep').innerHTML=p.slice(0,5).map(i=>`<div class="ln"><button class="nm" data-ver="${esc(i.id)}"><b>${esc(i.nome)}</b><span class="c${i.sig}">${NS[i.sig]}</span></button><span class="sd"><span class="num c${i.sig}">${nf(i.saldo)}</span> <span>${esc(i.unidade)}</span></span></div>`).join('')||`<p class="sm">${rows.length?'Nada para repor agora.':'Nenhum item cadastrado ainda. Comece pela aba Produtos.'}</p>`;
+ $('irep').innerHTML=p.slice(0,5).map(i=>`<div class="ln"><button class="nm" data-ver="${esc(i.id)}"><b>${esc(i.nome)}</b><span class="c${i.sig}">${NS[i.sig]}</span></button><span class="sd"><span class="num c${i.sig}">${qt(i,i.saldo)}</span> <span>${esc(i.unidade+emb(i,i.saldo))}</span></span></div>`).join('')||`<p class="sm">${rows.length?'Nada para repor agora.':'Nenhum item cadastrado ainda. Comece pela aba Produtos.'}</p>`;
  const h=[...D.retiradas.map(x=>({...x,t:'Retirada'})),...D.entradas.map(x=>({...x,t:'Entrada'}))].sort(ord).reverse().slice(0,5);
- $('imov').innerHTML=h.map(x=>`<div class="ln"><div><b>${esc(item(x.item)?.nome)}</b><br><span class="sm">${x.t}, ${dia(x.data)}${x.por||x.recebido?', '+esc(x.por||x.recebido):''}</span></div><b>${x.t==='Entrada'?'+':'−'}${nf(x.qtd)}</b></div>`).join('')||'<p class="sm">Nenhuma movimentação ainda.</p>';}
+ $('imov').innerHTML=h.map(x=>`<div class="ln"><div><b>${esc(item(x.item)?.nome)}</b><br><span class="sm">${x.t}, ${dia(x.data)}${x.por||x.recebido?', '+esc(x.por||x.recebido):''}</span></div><b>${x.t==='Entrada'?'+':'−'}${esc(mq(item(x.item),x.qtd))}</b></div>`).join('')||'<p class="sm">Nenhuma movimentação ainda.</p>';}
 const meses=l=>[['','Todos os meses'],...[...new Set(l.map(x=>(x.data||'').slice(0,7)).filter(Boolean))].sort().reverse().map(m=>[m,mes(m)])];
 const mov=(t,q,m)=>D[t].filter(x=>(!m||(x.data||'').startsWith(m))&&low([item(x.item)?.nome,x.por,x.solicitante,x.fornecedor,x.nf].join(' ')).includes(low(q))).sort(ord).reverse();
 const bt=(t,x)=>`<button data-ed="${t}" data-id="${esc(x.id)}">Editar</button> <button data-del="${t}" data-id="${esc(x.id)}">Excluir</button>`;
@@ -184,10 +184,10 @@ const td=(l,v,n)=>`<td data-l="${l}"${n?' class="n"':''}>${v}</td>`;
 function movs(){
  const us=$('ur').value;let l=mov('retiradas',$('qr').value,$('mr').value).filter(x=>!us||(x.usuario||'-')===us);
  $('tr').textContent=`${l.length} retirada${l.length===1?'':'s'}, ${rs(soma(l,total))}`;
- $('lr').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',nf(x.qtd),1)}${td('Preço unit.',rs(preco(x.item,x.data)),1)}${td('Total',rs(total(x)),1)}${td('Retirado por',esc(x.por))}${td('Solicitado por',esc(x.solicitante))}${td('Usuário',esc(x.usuario)||'<span class="sm">–</span>')}<td>${bt('retirada',x)}</td></tr>`).join('');
+ $('lr').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',esc(mq(item(x.item),x.qtd)),1)}${td('Preço unit.',rs(preco(x.item,x.data)),1)}${td('Total',rs(total(x)),1)}${td('Retirado por',esc(x.por))}${td('Solicitado por',esc(x.solicitante))}${td('Usuário',esc(x.usuario)||'<span class="sm">–</span>')}<td>${bt('retirada',x)}</td></tr>`).join('');
  l=mov('entradas',$('qe').value,$('me').value);
  $('te').textContent=`${l.length} entrada${l.length===1?'':'s'}, ${rs(soma(l,x=>x.qtd*(x.preco||0)))}`;
- $('le').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',`${nf(x.qtd)} ${esc(item(x.item)?.unidade)}${x.pu?`<br><span class="sm">${outra(x.un,item(x.item))?nf(x.qr)+' '+esc(mi(x.un)):esc(cap(x.un))} com ${nf(x.pu)}</span>`:''}`,1)}${td('Preço unit.',x.preco==null?'':rs(x.preco),1)}${td('Total',x.preco==null?'':rs(x.qtd*x.preco),1)}${td('Fornecedor',esc(x.fornecedor))}${td('Nota fiscal',esc(x.nf))}${td('Recebido por',esc(x.recebido))}<td>${bt('entrada',x)}</td></tr>`).join('')}
+ $('le').innerHTML=l.map(x=>`<tr>${td('Data',dia(x.data))}${td('Item',esc(item(x.item)?.nome))}${td('Quantidade',`${esc(su(item(x.item),x.qtd))}${x.pu&&!med(item(x.item))?`<br><span class="sm">${outra(x.un,item(x.item))?nf(x.qr)+' '+esc(mi(x.un)):esc(cap(x.un))} com ${nf(x.pu)}</span>`:''}`,1)}${td('Preço unit.',x.preco==null?'':rs(x.preco),1)}${td('Total',x.preco==null?'':rs(x.qtd*x.preco),1)}${td('Fornecedor',esc(x.fornecedor))}${td('Nota fiscal',esc(x.nf))}${td('Recebido por',esc(x.recebido))}<td>${bt('entrada',x)}</td></tr>`).join('')}
 function consumo(){
  const m=$('mc').value,l=D.retiradas.filter(x=>!m||(x.data||'').startsWith(m)),T=soma(l,total);
  $('ct').textContent=rs(T);$('ve').textContent=rs(soma(rows,i=>Math.max(0,i.saldo)*i.preco));$('cs').textContent=`Retirados do almoxarifado em ${l.length} retirada${l.length===1?'':'s'}`;
@@ -216,6 +216,9 @@ addEventListener('hashchange',ir);
 const COL={item:'itens',retirada:'retiradas',entrada:'entradas',setor:'setores'};
 // primeira letra maiúscula nos textos; símbolos como kg e ml ficam como são
 const cap=s=>{s=String(s??'').trim();return/^(kg|g|mg|ml|l|m|cm|mm)$/i.test(s)?s.toLowerCase():s.charAt(0).toUpperCase()+s.slice(1)},mi=s=>/^.[a-zà-ú]/.test(s=String(s??''))?s.charAt(0).toLowerCase()+s.slice(1):s;
+// unidade de medida (litro, ml, kg...) com quantidade por unidade: o banco conta embalagens e a tela mostra o total, 12 × 3,6 = 43,2 litros
+const med=i=>!!i&&i.pu>0&&/^(l|lts?|litros?|ml|mililitros?|kg|quilos?|g|gramas?|mg|m|metros?|cm|mm)$/.test(low(i.unidade).trim());
+const qt=(i,n)=>nf(Math.round(n*(med(i)?i.pu:1)*1000)/1000),emb=(i,n)=>med(i)?` (${nf(n)} × ${nf(i.pu)})`.replace(/ /g,'\u00a0').replace('\u00a0',' '):'',su=(i,n)=>`${qt(i,n)} ${i?.unidade??''}${emb(i,n)}`,mq=(i,n)=>med(i)?su(i,n):nf(n);
 // entrada em unidade diferente da do estoque é convertida: 2 caixas com 12 rolos = 24 rolos
 const outra=(un,i)=>!!un&&!!i&&low(un)!==low(i.unidade),fator=(un,i,por)=>outra(un,i)&&por>0?por:1;
 const TT={item:['Novo item','Editar item'],retirada:['Registrar retirada','Editar retirada'],entrada:['Registrar entrada','Editar entrada'],setor:['Novo setor','Editar setor']};
@@ -233,17 +236,19 @@ function form(tipo,id,vals={}){
  cur={tipo,id,old};
  const pes=[...new Set([...D.retiradas.flatMap(x=>[x.por,x.solicitante]),...D.entradas.map(x=>x.recebido)].filter(Boolean))].sort(),dl={por:pes,solicitante:pes,recebido:pes,fornecedor:[...new Set(D.entradas.map(x=>x.fornecedor).filter(Boolean))],unidade:[...new Set(['Caixa','Pacote','Fardo','Unidade','Litro','kg','Galão','Rolo','Saco',...D.itens.map(x=>cap(x.unidade))])]};
  const sel=(k,l)=>`<select id="f-${k}"><option value="">Escolha…</option>${l.map(([a,b])=>`<option value="${esc(a)}"${a===v[k]?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
- $('dlg').innerHTML=`<form novalidate><h2 id="dt">${TT[tipo][id?1:0]}</h2><div class="f">${CP[tipo].map(([k,l,t,o,full,ro])=>`<label class="${full?'full':''}" for="f-${k}">${l}${ro?' <span class="sm">(do cadastro)</span>':o?'':' <span class="sm">(opcional)</span>'}${t==='i'?sel(k,[...rows].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(i=>[i.id,`${i.nome} (${nf(i.saldo)} ${i.unidade})`])):t==='s'?sel(k,setores().map(s=>[s.nome,s.nome])):`${k==='pu'&&!ro?'<span class="ex">':''}<input id="f-${k}" ${ro?`readonly tabindex="-1" placeholder="${k==='pu'?'Não cadastrada':'Escolha o item'}" `:''}${t==='d'?'type="date"':t==='n'?'inputmode="decimal"':dl[k]?`list="l-${k}"`:''} autocomplete="off" value="${esc(v[k])}">${dl[k]?`<datalist id="l-${k}">${dl[k].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}${k==='pu'&&!ro?'<span class="sm">Ex.: 1 caixa com 12 rolos, digite 12</span></span>':''}`}</label>`).join('')}</div>${tipo==='retirada'||tipo==='entrada'?'<div class="prev" id="prev" aria-live="polite"></div>':''}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" data-fecha>Cancelar</button><button class="pri" id="salvar">Salvar</button></div></form>`;
+ $('dlg').innerHTML=`<form novalidate><h2 id="dt">${TT[tipo][id?1:0]}</h2><div class="f">${CP[tipo].map(([k,l,t,o,full,ro])=>`<label class="${full?'full':''}" for="f-${k}">${l}${ro?' <span class="sm">(do cadastro)</span>':o?'':' <span class="sm">(opcional)</span>'}${t==='i'?sel(k,[...rows].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(i=>[i.id,`${i.nome} (${qt(i,i.saldo)} ${i.unidade})`])):t==='s'?sel(k,setores().map(s=>[s.nome,s.nome])):`${k==='pu'&&!ro?'<span class="ex">':''}<input id="f-${k}" ${ro?`readonly tabindex="-1" placeholder="${k==='pu'?'Não cadastrada':'Escolha o item'}" `:''}${t==='d'?'type="date"':t==='n'?'inputmode="decimal"':dl[k]?`list="l-${k}"`:''} autocomplete="off" value="${esc(v[k])}">${dl[k]?`<datalist id="l-${k}">${dl[k].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}${k==='pu'&&!ro?'<span class="sm">Ex.: caixa com 12 rolos, digite 12. Lata com 3,6 litros, digite 3,6</span></span>':''}`}</label>`).join('')}</div>${tipo!=='setor'?'<div class="prev" id="prev" aria-live="polite"></div>':''}<p class="err" id="err" role="alert"></p><div class="end"><button type="button" data-fecha>Cancelar</button><button class="pri" id="salvar">Salvar</button></div></form>`;
  if(!$('dlg').open)$('dlg').showModal();
  const F=$('dlg').firstChild;F.oninput=e=>{if(tipo==='entrada'&&e.target.id==='f-item'){const c=doItem(e.target.value,cur.old);$('f-un').value=c.un;$('f-pu').value=c.pu==null?'':String(c.pu).replace('.',',')}$('err').textContent='';previa()};F.onsubmit=e=>{e.preventDefault();salvar()};
  previa();const a=CP[tipo].find(c=>!v[c[0]]&&!c[5]);if(a)$('f-'+a[0]).focus()}
 const ler=()=>Object.fromEntries(CP[cur.tipo].map(([k])=>[k,$('f-'+k).value.trim()]));
 const base=id=>{const r=rows.find(x=>x.id===id),o=cur.old;return r.saldo+(o&&o.item===id?(cur.tipo==='retirada'?o.qtd:-o.qtd):0)};
-function previa(){const p=$('prev');if(!p)return;const v=ler(),i=item(v.item),en=cur.tipo==='entrada',por=num(v.pu),f=en?fator(v.un,i,por):1,q=num(en?v.qr:v.qtd)*f;
+function previa(){const p=$('prev');if(!p)return;const v=ler();
+ if(cur.tipo==='item'){const o={unidade:v.unidade,pu:num(v.pu)},n=num(v.inicial);p.hidden=!med(o);p.textContent=`${n>=0?`Estoque inicial: ${nf(n)} × ${nf(o.pu)} = ${qt(o,n)} ${mi(v.unidade)}. `:''}Digite o estoque inicial, o mínimo e o ponto de reposição em número de embalagens.`;return}
+ const i=item(v.item),en=cur.tipo==='entrada',por=num(v.pu),f=en?fator(v.un,i,por):1,q=num(en?v.qr:v.qtd)*f;
  if(en&&outra(v.un,i)&&!(por>0)){p.textContent=`O estoque deste item é contado em ${mi(i.unidade)}. Informe a quantidade por unidade para converter.`;return}
- if(!i||!(q>0)){p.textContent=i?`Saldo atual: ${nf(base(i.id))} ${i.unidade}`:'Escolha o item e a quantidade para ver o saldo final.';return}
+ if(!i||!(q>0)){p.textContent=i?`Saldo atual: ${su(i,base(i.id))}${med(i)?'. Digite o número de embalagens.':''}`:'Escolha o item e a quantidade para ver o saldo final.';return}
  const s=base(i.id)+(cur.tipo==='retirada'?-q:q),k=sinal(s,i),pr=en?num(v.preco)/f:preco(i.id,v.data);
- p.innerHTML=`${en&&outra(v.un,i)?`${esc(cap(v.un))}: ${nf(num(v.qr))} × ${nf(por)} = <b>${nf(q)} ${esc(i.unidade)}</b><br>`:en&&por>0?`${nf(q)} × ${nf(por)} por ${esc(mi(v.un))} = ${nf(q*por)} no total<br>`:''}Saldo passa de ${nf(base(i.id))} para <b class="c${k}">${nf(s)} ${esc(i.unidade)}, ${NS[k].toLowerCase()}</b>${pr>=0?`<br>Total: ${rs(q*pr)}`:''}`}
+ p.innerHTML=`${en&&outra(v.un,i)?`${esc(cap(v.un))}: ${nf(num(v.qr))} × ${nf(por)} = <b>${nf(q)} ${esc(i.unidade)}</b><br>`:med(i)?`${nf(q)} × ${nf(i.pu)} = <b>${qt(i,q)} ${esc(i.unidade)}</b><br>`:en&&por>0?`${nf(q)} × ${nf(por)} por ${esc(mi(v.un))} = ${nf(q*por)} no total<br>`:''}Saldo passa de ${qt(i,base(i.id))} para <b class="c${k}">${esc(su(i,s))}, ${NS[k].toLowerCase()}</b>${pr>=0?`<br>Total: ${rs(q*pr)}`:''}`}
 
 // ---------- Supabase ----------
 // nome do campo no app -> coluna no banco
@@ -289,7 +294,7 @@ async function salvar(){
   if(!v[k]){if(o)return E(k==='un'?'Escolha o item.':`Preencha: ${l}.`),$('f-'+k).focus();if(t!=='n')d[k]='';continue}
   if(t==='n'){const n=num(v[k]);if(!(n>=0)||(['qtd','qr','pu'].includes(k)&&!n))return E(`${l}: informe um número ${['qtd','qr','pu'].includes(k)?'maior que zero':'válido'}.`),$('f-'+k).focus();d[k]=n}else d[k]=t==='t'&&k!=='nf'?k==='unidade'?mi(v[k]):cap(v[k]):v[k]}
  if(tipo==='entrada'){const i=item(d.item);if(outra(d.un,i)&&!d.pu)return E(`Preencha a quantidade por unidade: o estoque deste item é contado em ${mi(i.unidade)}.`),$('f-pu').focus();const f=fator(d.un,i,d.pu);d.qtd=Math.round(d.qr*f*1000)/1000;if(d.preco!=null)d.preco=Math.round(d.preco/f*10000)/10000}
- if(tipo==='retirada'&&d.qtd>base(d.item))return E(`Quantidade maior que o saldo. Disponível: ${nf(base(d.item))} (${item(d.item).unidade}).`);
+ if(tipo==='retirada'&&d.qtd>base(d.item))return E(`Quantidade maior que o saldo. Disponível: ${su(item(d.item),base(d.item))}.`);
  if(tipo==='item'&&d.rep<d.min)return E('O ponto de reposição deve ser igual ou maior que o estoque mínimo.');
  if((tipo==='item'||tipo==='setor')&&D[COL[tipo]].some(x=>x.id!==id&&low(x.nome)===low(d.nome)))return E('Já existe um cadastro com esse nome.');
  d.criado=old?.criado||Date.now();
@@ -308,7 +313,7 @@ async function excluir(t,id){
 function toast(m,un){clearTimeout(tt);const t=$('toast');t.textContent=m;if(un){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=un;t.append(b)}t.hidden=false;tt=setTimeout(()=>t.hidden=true,un?10000:5000)}
 function ver(id){const i=rows.find(x=>x.id===id);if(!i)return;cur=null;
  const h=[...D.retiradas.filter(x=>x.item===id).map(x=>({...x,t:'retirada'})),...D.entradas.filter(x=>x.item===id).map(x=>({...x,t:'entrada'}))].sort(ord).reverse();
- $('dlg').innerHTML=`<h2 id="dt">${esc(i.nome)}</h2><p class="sm" style="margin:0">${esc(i.setor)}, ${esc(i.unidade)}${i.pu?' com '+nf(i.pu):''}, ${rs(i.preco)}</p><p><span class="num big c${i.sig}">${nf(i.saldo)}</span> <b class="c${i.sig}">${NS[i.sig]}</b><br>${nf(i.inicial)} inicial + ${nf(i.ent)} de entradas − ${nf(i.ret)} de retiradas<br>Mínimo ${nf(i.min)}, reposição ${nf(i.rep)}, valor retirado ${rs(i.vret)}</p><h2>Movimentações</h2>${h.map(x=>`<p style="margin:8px 0"><b>${x.t==='entrada'?'+':'−'}${nf(x.qtd)}</b> em ${dia(x.data)} <span class="sm">${esc([x.por,x.solicitante&&'pedido de '+x.solicitante,x.fornecedor,x.nf&&'NF '+x.nf].filter(Boolean).join(', '))}</span></p>`).join('')||'<p class="sm">Nenhuma ainda.</p>'}<div class="end"><button data-del="item" data-id="${esc(id)}">Excluir</button><button data-ed="item" data-id="${esc(id)}">Editar item</button><button class="pri" data-fecha>Fechar</button></div>`;
+ $('dlg').innerHTML=`<h2 id="dt">${esc(i.nome)}</h2><p class="sm" style="margin:0">${esc(i.setor)}, ${esc(i.unidade)}${i.pu?(med(i)?', embalagem com ':' com ')+nf(i.pu):''}, ${rs(i.preco)}${med(i)?' por embalagem':''}</p><p><span class="num big c${i.sig}">${qt(i,i.saldo)}</span> ${med(i)?esc(i.unidade+emb(i,i.saldo))+' ':''}<b class="c${i.sig}">${NS[i.sig]}</b><br>${qt(i,i.inicial)} inicial + ${qt(i,i.ent)} de entradas − ${qt(i,i.ret)} de retiradas<br>Mínimo ${qt(i,i.min)}, reposição ${qt(i,i.rep)}, valor retirado ${rs(i.vret)}</p><h2>Movimentações</h2>${h.map(x=>`<p style="margin:8px 0"><b>${x.t==='entrada'?'+':'−'}${esc(mq(i,x.qtd))}</b> em ${dia(x.data)} <span class="sm">${esc([x.por,x.solicitante&&'pedido de '+x.solicitante,x.fornecedor,x.nf&&'NF '+x.nf].filter(Boolean).join(', '))}</span></p>`).join('')||'<p class="sm">Nenhuma ainda.</p>'}<div class="end"><button data-del="item" data-id="${esc(id)}">Excluir</button><button data-ed="item" data-id="${esc(id)}">Editar item</button><button class="pri" data-fecha>Fechar</button></div>`;
  if(!$('dlg').open)$('dlg').showModal()}
 $('dlg').addEventListener('close',()=>{cur=null});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -318,10 +323,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='limpar'){$('q').value=$('fs').value=$('fm').value='';lista()}});
 for(const i of['q','fs','fm'])$(i).addEventListener('input',lista);for(const i of['qr','mr','ur','qe','me'])$(i).addEventListener('input',movs);$('mc').addEventListener('input',consumo);
 $('copy').onclick=async()=>{const l=rows.filter(i=>i.sig<3);if(!l.length)return toast('Nada para repor agora.');
- try{await navigator.clipboard.writeText('Itens para repor, '+dia(hoje())+'\n'+l.map(i=>`${NS[i.sig]}: ${i.nome}, saldo ${nf(i.saldo)} (${i.unidade}), mínimo ${nf(i.min)}, reposição ${nf(i.rep)}, ${rs(i.preco)}`).join('\n'));toast(`Lista com ${l.length} itens copiada`)}catch{toast('O navegador não permitiu copiar.')}};
+ try{await navigator.clipboard.writeText('Itens para repor, '+dia(hoje())+'\n'+l.map(i=>`${NS[i.sig]}: ${i.nome}, saldo ${su(i,i.saldo)}, mínimo ${qt(i,i.min)}, reposição ${qt(i,i.rep)}, ${rs(i.preco)}`).join('\n'));toast(`Lista com ${l.length} itens copiada`)}catch{toast('O navegador não permitiu copiar.')}};
 const lib=()=>window.XLSX?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=j;document.head.append(s)});
 function planilha(){const X=XLSX,w=X.utils.book_new(),dt=d=>d?{t:'n',v:Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))/864e5+25569,z:'dd/mm/yyyy'}:null,add=(n,a)=>{const s=X.utils.aoa_to_sheet(a);s['!cols']=a[0].map((h,j)=>({wch:Math.max(12,...a.map(r=>typeof r[j]==='string'?r[j].length+2:0))}));X.utils.book_append_sheet(w,s,n)};
- add('Estoque',[['Sinal','Item','Unidade','Quantidade por unidade','Saldo atual','Estoque mínimo','Ponto de reposição','Estoque inicial','Entradas','Retiradas','Valor retirado','Preço unitário','Preço inicial','Setor'],...rows.map(i=>[NS[i.sig],i.nome,i.unidade,i.pu??null,i.saldo,i.min,i.rep,i.inicial,i.ent,i.ret,i.vret,i.preco,i.precoInicial??null,i.setor])]);
+ add('Estoque',[['Sinal','Item','Unidade','Quantidade por unidade','Saldo atual','Saldo na unidade','Estoque mínimo','Ponto de reposição','Estoque inicial','Entradas','Retiradas','Valor retirado','Preço unitário','Preço inicial','Setor'],...rows.map(i=>[NS[i.sig],i.nome,i.unidade,i.pu??null,i.saldo,Math.round(i.saldo*(med(i)?i.pu:1)*1000)/1000,i.min,i.rep,i.inicial,i.ent,i.ret,i.vret,i.preco,i.precoInicial??null,i.setor])]);
  add('Retiradas',[['Item','Quantidade','Preço pago (unit.)','Total','Retirado por','Data de retirada','Solicitado por','Usuário'],...[...D.retiradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,preco(x.item,x.data),total(x),x.por,dt(x.data),x.solicitante,x.usuario])]);
  add('Entradas',[['Item','Quantidade','Preço pago (unit.)','Total','Fornecedor','Data de entrada','Nota fiscal','Recebido por','Quantidade recebida','Unidade recebida','Quantidade por unidade'],...[...D.entradas].sort(ord).map(x=>[item(x.item)?.nome,x.qtd,x.preco??null,x.preco==null?null:x.qtd*x.preco,x.fornecedor,dt(x.data),x.nf,x.recebido,x.qr??x.qtd,cap(x.un||item(x.item)?.unidade),x.pu??null])]);
  add('Setores',[['Setores'],...setores().map(s=>[s.nome])]);return w}
@@ -368,26 +373,26 @@ async function carregarOficina(){
  const v=vez;let l=null,e=null;try{({data:l,error:e}=await sb.rpc('itens_para_retirada'))}catch(x){e=x}
  if(v!==vez)return;
  if(e){aoVivo=false;estado(motivo(e),'erro');if(!$('msg').hidden)aviso(motivo(e));return}
- const novo=l.map(x=>({...x,saldo:Number(x.saldo)}));
- if(JSON.stringify(novo)!==JSON.stringify(ofi)){ofi=novo;opts($('oi'),[['','Escolha…'],...ofi.map(i=>[i.id,`${i.nome} (${nf(i.saldo)} ${i.unidade})`])]);previaO()}
+ const novo=l.map(x=>({...x,saldo:Number(x.saldo),pu:Number(x.quantidade_por_unidade)||null}));
+ if(JSON.stringify(novo)!==JSON.stringify(ofi)){ofi=novo;opts($('oi'),[['','Escolha…'],...ofi.map(i=>[i.id,`${i.nome} (${qt(i,i.saldo)} ${i.unidade})`])]);previaO()}
  aoVivo=true;$('msg').hidden=true;ir();if(!pend)repouso()}
 const itemO=()=>ofi.find(i=>i.id===$('oi').value);
 function previaO(){const i=itemO(),q=num($('oq').value);
- $('ov').textContent=!i?'Escolha o item e a quantidade.':!(q>0)?`Saldo atual: ${nf(i.saldo)} ${i.unidade}`:q>i.saldo?`Só há ${nf(i.saldo)} ${i.unidade} em estoque.`:`Saldo passa de ${nf(i.saldo)} para ${nf(Math.round((i.saldo-q)*1000)/1000)} ${i.unidade}.`}
+ $('ov').textContent=!i?'Escolha o item e a quantidade.':!(q>0)?`Saldo atual: ${su(i,i.saldo)}${med(i)?'. Digite o número de embalagens.':''}`:q>i.saldo?`Só há ${su(i,i.saldo)} em estoque.`:`${med(i)?`Retirada de ${su(i,q)}. `:''}Saldo passa de ${qt(i,i.saldo)} para ${su(i,Math.round((i.saldo-q)*1000)/1000)}.`}
 $('fo').oninput=()=>{$('oe').textContent=$('ok').textContent='';previaO()};
 $('fo').onsubmit=async ev=>{
  ev.preventDefault();const i=itemO(),q=num($('oq').value),por=cap($('op').value),E=(m,k)=>{$('oe').textContent=m;$(k).focus()};
  $('ok').textContent='';
  if(!i)return E('Escolha o item.','oi');
  if(!(q>0))return E('Informe uma quantidade maior que zero.','oq');
- if(q>i.saldo)return E(`Quantidade maior que o saldo. Disponível: ${nf(i.saldo)} (${i.unidade}).`,'oq');
+ if(q>i.saldo)return E(`Quantidade maior que o saldo. Disponível: ${su(i,i.saldo)}.`,'oq');
  if(!$('od').value)return E('Informe a data.','od');
  if(!por)return E('Informe quem está retirando.','op');
  const b=$('ob');b.disabled=true;b.textContent='Registrando…';const v=vez;
  const x=await enviar(()=>sb.rpc('registrar_retirada',{p_item:i.id,p_quantidade:q,p_data:$('od').value,p_por:por,p_solicitante:cap($('os').value)}));
  b.disabled=false;b.textContent='Registrar retirada';if(v!==vez)return;
  if(x.erro){$('oe').textContent=falha(x.erro);carregarOficina();return}
- $('fo').reset();$('od').value=hoje();$('ok').textContent=`Retirada registrada: ${i.nome}, ${nf(q)} (${i.unidade}), por ${por}.`;
+ $('fo').reset();$('od').value=hoje();$('ok').textContent=`Retirada registrada: ${i.nome}, ${su(i,q)}, por ${por}.`;
  await carregarOficina();previaO()};
 // ao sair, tira os dados da memória e da tela
 function desligar(){
